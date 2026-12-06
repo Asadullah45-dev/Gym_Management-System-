@@ -4,7 +4,7 @@ define('DB_CONN',   'localhost/ORCLPDB');
 define('DB_SCHEMA', 'nasib');      
 define('DB_CHARSET','AL32UTF8');
 
-// The two Oracle users from our SQL file
+
 define('ROLES', ['manager', 'trainer']);
 
 function db_connect($user, $pass) {
