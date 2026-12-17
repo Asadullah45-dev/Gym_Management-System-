@@ -22,9 +22,9 @@ a {
     text-decoration: none; }
 
 a:hover { text-decoration: underline; }
-.ico, .logo { display:grid; }          /* plain look: no icons */
+.ico, .logo { display:grid; }          
 
-/* ---------- layout ---------- */
+
 .layout {
      display: flex; 
      min-height: 100vh; }
@@ -106,30 +106,49 @@ a.card:hover {
 .toolbar select {
     width: auto; min-width: 180px; }
 .btn { 
-    display: inline-block; padding: 8px 14px; border: 1px solid var(--blue); border-radius: 4px; background: var(--blue); color: #fff; cursor: pointer; font-size: 14px; }
+    display: inline-block; 
+    padding: 8px 14px; 
+    border: 1px solid var(--blue); 
+    border-radius: 4px; 
+    background: var(--blue); 
+    color: #fff; cursor: pointer;
+    font-size: 14px; }
 .btn:hover { 
-    background: var(--blue-dark); text-decoration: none; color: #fff; }
+    background: var(--blue-dark); 
+    text-decoration: none; 
+    color: #fff; }
 .btn.gray { 
-    background: var(--gray); border-color: var(--gray); color: #fff; }
+    background: var(--gray);
+    border-color: var(--gray);
+    color: #fff; }
 .btn.gray:hover { 
     background: #5c636a; }
 .btn.red { 
-    background: var(--red); border-color: var(--red); }
+    background: var(--red);
+    border-color: var(--red); }
 .btn.red:hover {
      background: #bb2d3b; }
 .btn.green { 
-    background: var(--green); border-color: var(--green); }
+    background: var(--green); 
+    border-color: var(--green); }
 .btn.small { 
-    padding: 4px 10px; font-size: 13px; }
+    padding: 4px 10px; 
+    font-size: 13px; }
 .spacer { flex: 1; }
 
-/* ---------- tables ---------- */
+
 .table-wrap { 
-    overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+    overflow-x: auto; 
+    background: #fff; 
+    border: 1px solid var(--line); 
+    border-radius: 6px; }
 table {
-    border-collapse: collapse; width: 100%; font-size: 14px; }
+    border-collapse: collapse; 
+    width: 100%; 
+    font-size: 14px; }
 th { 
-    background: #e9ecef; text-align: left; 
+    background: #e9ecef;
+    text-align: left; 
     padding: 10px 12px; 
     border-bottom: 1px solid var(--line); 
     white-space: nowrap; }
@@ -141,7 +160,7 @@ td.actions .btn { margin-right: 5px; }
 td.actions form { display: inline; }
 .muted { color: var(--gray); font-size: 14px; }
 
-/* ---------- forms ---------- */
+
 .form { 
     background: #fff; 
     border: 1px solid var(--line); 
@@ -164,45 +183,46 @@ td.actions form { display: inline; }
 .form-actions { display: flex; gap: 8px; margin-top: 4px; }
 .req { color: var(--red); }
 .err { color: var(--red); font-size: 13px; margin-top: 4px; }
-.alert { padding: 11px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 14px; border: 1px solid transparent; }
+.alert { padding: 11px 14px; border-radius: 4px;
+        margin-bottom: 14px; font-size: 14px;
+        border: 1px solid transparent; }
 .alert.error { background: #f8d7da; color: #842029; border-color: #f5c2c7; }
 .alert.ok { background: #d1e7dd; color: #0f5132; border-color: #badbcc; }
 
 /* ---------- badges + student info ---------- */
-.badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; color: #fff; }
+.badge { display: inline-block; 
+        padding: 3px 10px; border-radius: 4px; 
+        font-size: 12px; font-weight: bold;
+        color: #fff; }
 .badge.paid { background: var(--green); }
 .badge.unpaid { background: var(--red); }
 .info { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-.info div { border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; background: #fff; }
-.info span { display: block; color: var(--gray); font-size: 12px; margin-bottom: 2px; }
+.info div { border: 1px solid var(--line); border-radius: 4px; 
+           padding: 8px 12px; background: #fff; }
+.info span { display: block; color: var(--gray); 
+            font-size: 12px; margin-bottom: 2px; }
 
-/* my css code for that small box for every month  */
-.group-title { font-size: 17px; margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 3px solid; }
+
+.group-title { font-size: 17px; margin: 24px 0 12px; 
+              padding-bottom: 6px; border-bottom: 3px solid; }
 .group-title.unpaid { color: var(--red); border-color: var(--red); }
-.group-title.paid { color: var(--green); border-color: var(--green); }
+.group-title.paid { color: var(--green); 
+                   border-color: var(--green); }
 .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-.month { background: #fff; border: 2px solid; border-radius: 6px; padding: 14px; }
+.month { background: #fff; border: 2px solid;
+        border-radius: 6px; padding: 14px; }
 .month.paid { border-color: var(--green); background: #f3fbf6; }
 .month.unpaid { border-color: var(--red); background: #fdf3f4; }
-.month h3 { margin: 0 0 10px; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
-.month .row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; border-bottom: 1px dotted #ced4da; }
+.month h3 { margin: 0 0 10px; font-size: 17px;
+           display: flex; justify-content: space-between; align-items: center; }
+.month .row { display: flex; justify-content: space-between; 
+             padding: 4px 0; font-size: 14px; border-bottom: 1px dotted #ced4da; }
 .month .row:last-of-type { border-bottom: 0; }
 .month .row span { color: var(--gray); }
 .month form { margin-top: 10px; }
 .month .btn { width: 100%; text-align: center; }
 
-/* ---------- login ---------- */
-/* .login-page { 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    min-height: 100vh; 
-    background: #e9ecef; 
-    background-image: url('../images/img.jpg');
-    background-size: cover;
-    background-position:center;
-    background-repeat: no-repeat;
-} */
+
 .login-page { 
     display: flex; 
     align-items: center; 
@@ -215,11 +235,16 @@ td.actions form { display: inline; }
     background-position:center;
     background-repeat: no-repeat;
 }
-.login-box { background: #fff; padding: 30px; border: 1px solid var(--line); border-radius: 6px; width: 360px; max-width: 92vw; }
+.login-box { background: #fff;
+            padding: 30px; border: 1px solid var(--line); 
+            border-radius: 6px; width: 360px; 
+            max-width: 92vw; }
 .login-box h1 { margin: 0 0 4px; font-size: 22px; text-align: center; }
-.login-box p { margin: 0 0 20px; color: var(--gray); font-size: 14px; text-align: center; }
+.login-box p { margin: 0 0 20px; color: var(--gray); 
+              font-size: 14px; text-align: center; }
 .login-box .btn { width: 100%; padding: 10px; }
-.login-box .hint { margin-top: 14px; font-size: 12.5px; color: var(--gray); text-align: center; }
+.login-box .hint { margin-top: 14px; font-size: 12.5px; 
+                  color: var(--gray); text-align: center; }
 
 @media (max-width: 800px) {
     .layout { flex-direction: column; }
