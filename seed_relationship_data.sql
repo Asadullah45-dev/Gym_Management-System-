@@ -1,12 +1,5 @@
--- =====================================================================
--- Run as KHALIQI AFTER gym_plsql.sql (needs monthly_fee and the triggers).
--- Fills the relationship tables using ONLY ids that really exist, so no
--- foreign key can fail. Safe to run again: it only adds what is missing.
--- In SQL Developer use "Run Script" (F5).
--- =====================================================================
-SET SERVEROUTPUT ON;
 
--- 0. TRAINERS: training needs staff with role 'trainer'; add 3 sample trainers if none exist
+SET SERVEROUTPUT ON;
 DECLARE
     v_cnt  NUMBER;
     v_next NUMBER;
@@ -24,7 +17,6 @@ BEGIN
 END;
 /
 
--- 1. PAYMENTS: pay about 70% of every unpaid month of every student
 DECLARE
     v_next NUMBER;
     v_cnt  NUMBER := 0;
@@ -48,7 +40,7 @@ BEGIN
 END;
 /
 
--- 2. TRAINING: every student without training gets one, with a random trainer
+-- training
 DECLARE
     v_next NUMBER;
     v_tr   NUMBER;
@@ -76,7 +68,7 @@ EXCEPTION
 END;
 /
 
--- 3. CONTEST PARTICIPANTS: 3 random students with a grade in every contest that has none
+--contest_participation
 DECLARE
     v_cnt NUMBER := 0;
 BEGIN
@@ -85,13 +77,13 @@ BEGIN
                                 WHERE x.c_id = k.c_id AND x.s_id IS NOT NULL)) LOOP
         FOR s IN (SELECT s_id FROM (SELECT s_id FROM student ORDER BY DBMS_RANDOM.VALUE)
                   WHERE ROWNUM <= 3) LOOP
-            -- the trigger fills player name, contest name, date, type and location
+          
             INSERT INTO contest_participation (c_id, s_id, c_grade)
             VALUES (c.c_id, s.s_id, ROUND(DBMS_RANDOM.VALUE(50, 100), 1));
             v_cnt := v_cnt + 1;
         END LOOP;
     END LOOP;
-    -- winner = the student with the highest grade
+
     UPDATE contest_participation cp
     SET c_winner = (SELECT MAX(x.c_player1) KEEP (DENSE_RANK FIRST ORDER BY x.c_grade DESC)
                     FROM contest_participation x WHERE x.c_id = cp.c_id AND x.s_id IS NOT NULL)
@@ -100,7 +92,7 @@ BEGIN
 END;
 /
 
--- 4. SALES HISTORY: 60 sales if the table is still empty
+-- sales_history
 DECLARE
     v_total NUMBER;
     v_item  NUMBER;
@@ -125,7 +117,7 @@ BEGIN
             VALUES (i, v_item, v_stu, TRUNC(DBMS_RANDOM.VALUE(1, 6)), v_price);
             v_cnt := v_cnt + 1;
         EXCEPTION
-            WHEN OTHERS THEN NULL;   -- e.g. not enough stock: skip this sale
+            WHEN OTHERS THEN NULL;  
         END;
     END LOOP;
     DBMS_OUTPUT.PUT_LINE('sales added: ' || v_cnt);
@@ -134,7 +126,7 @@ END;
 
 COMMIT;
 
--- 5. Compare these numbers with the "Showing X of Y records" line in the web pages
+
 SELECT 'membership' AS table_name, COUNT(*) AS rows_count FROM membership UNION ALL
 SELECT 'staff', COUNT(*) FROM staff UNION ALL
 SELECT 'equipment', COUNT(*) FROM equipment UNION ALL
